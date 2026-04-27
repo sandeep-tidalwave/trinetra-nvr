@@ -1,0 +1,15 @@
+{
+  "wada": {
+    "cam_wb": "Weighbridge",
+    "cam_non_wb": "Non Weighbridge"
+  },
+  "nashik": {
+    "cam_in": "Entry",
+    "cam_out": "Exit"
+  },
+  "shirsad": {
+    "cam_in_cross": "Cross Entry",
+    "cam_in_front": "Front Entry",
+    "cam_out": "Exit"
+  }
+}
