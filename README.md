@@ -59,28 +59,44 @@ Base path: `/api`
 
 ## Setup
 
-1. Create a Python virtual environment.
-2. Install backend dependencies:
+Use these steps on a new Linux machine (recommended flow):
 
-```bash
-pip install -r requirements.txt
-```
+1. Install base tools:
 
-3. Make sure `ffprobe` and `ffmpeg` are available on the host for best metadata accuracy and optional HLS tooling.
-4. Review `.env` and update paths if needed.
-5. Start the backend:
+	- Python 3.10+ (3.12 works)
+	- Node.js 20+
+	- npm
+	- ffmpeg and ffprobe
 
-```bash
-uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
-```
+2. Clone the repository and go to project root.
 
-6. Start the frontend:
+3. Create and use a project virtual environment:
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+	/usr/bin/python3 -m venv .venv
+	./.venv/bin/python -m pip install -r requirements.txt
+
+4. Update .env for the target machine:
+
+	- TRINETRA_VIDEO_ROOT should point to your local CCTV feed root
+	- TRINETRA_DB_PATH can stay ./data/trinetra_nvr.sqlite3
+
+5. Start backend from the project root:
+
+	./.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
+
+6. In another terminal, start frontend:
+
+	cd frontend
+	npm install
+	npm run dev
+
+7. Open UI at:
+
+	http://localhost:5173
+
+8. Quick API check (optional):
+
+	curl http://127.0.0.1:8000/api/sites
 
 ## Storage Behavior
 
